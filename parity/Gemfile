@@ -1,0 +1,6 @@
+# Oracle environment: the reference Flog and the Prism version the Rust crate wraps.
+source "https://rubygems.org"
+
+gem "flog", "4.10.0"
+gem "prism", "2.1.0"
+gem "racc" # required by flog.rb but not declared in its gemspec

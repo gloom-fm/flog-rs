@@ -1,0 +1,16 @@
+[package]
+name = "flog_rs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+flog-core = { path = "../../crates/flog-core" }
+magnus = "0.9"
+rayon.workspace = true

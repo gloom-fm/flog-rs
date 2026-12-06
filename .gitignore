@@ -1,0 +1,10 @@
+/target/
+/tmp/
+/vendor/
+/parity/vendor/
+/lib/flog_rs/*.so
+/lib/flog_rs/*.bundle
+/lib/flog_rs/*/
+/pkg/
+Gemfile.lock
+parity/Gemfile.lock

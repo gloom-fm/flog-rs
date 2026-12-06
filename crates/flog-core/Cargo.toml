@@ -1,0 +1,16 @@
+[package]
+name = "flog-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Flog 4.10.0's complexity scores for Ruby, computed from Prism's syntax tree"
+readme = "README.md"
+keywords = ["ruby", "flog", "complexity", "static-analysis", "prism"]
+categories = ["development-tools"]
+
+[dependencies]
+indexmap.workspace = true
+ruby-prism.workspace = true
+ruby-prism-sys.workspace = true
