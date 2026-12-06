@@ -11,6 +11,7 @@ Gem::Specification.new do |spec|
     method locations exactly, without translating Prism's tree to ruby_parser's.
   TEXT
   spec.authors = ["Eric Burns"]
+  spec.homepage = "https://gloom.fm"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1"
 
