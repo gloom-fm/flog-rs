@@ -5,6 +5,23 @@ tree. For any Ruby file, `flog_rs` returns the same method labels, per-method
 tallies and scores (identical 64-bit floats), totals and method locations as
 Flog 4.10.0 running under the same Ruby version.
 
+## Credit
+
+The code in `flog_rs` was generated from the work of Ryan Davis:
+[Flog](https://github.com/seattlerb/flog) 4.10.0, the Ruby gem whose
+scoring rules, method labels and totals it reproduces. All credit for the
+design of those rules goes to him.
+
+`flog_rs` ports code from these projects, whose copyright holders keep
+their rights under each project's license:
+
+| Project | Copyright | License |
+| --- | --- | --- |
+| [Flog](https://github.com/seattlerb/flog) | Ryan Davis, seattle.rb | MIT |
+| [Prism](https://github.com/ruby/prism) (`Prism::Translation::RubyParser`) | Ruby developers | MIT |
+| [Ruby](https://github.com/ruby/ruby) (`sort_by`'s introsort) | Yukihiro Matsumoto | BSD-2-Clause |
+
+The full notices are in `THIRD_PARTY_NOTICES.md`.
 
 ## Layout
 
