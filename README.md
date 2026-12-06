@@ -1,18 +1,18 @@
-# flog_rs
+# flog-rs
 
 Flog 4.10.0's complexity scores, computed in Rust directly from Prism's syntax
-tree. For any Ruby file, `flog_rs` returns the same method labels, per-method
+tree. For any Ruby file, `flog-rs` returns the same method labels, per-method
 tallies and scores (identical 64-bit floats), totals and method locations as
 Flog 4.10.0 running under the same Ruby version.
 
 ## Credit
 
-The code in `flog_rs` was generated from the work of Ryan Davis:
+The code in `flog-rs` was generated from the work of Ryan Davis:
 [Flog](https://github.com/seattlerb/flog) 4.10.0, the Ruby gem whose
 scoring rules, method labels and totals it reproduces. All credit for the
 design of those rules goes to him.
 
-`flog_rs` ports code from these projects, whose copyright holders keep
+`flog-rs` ports code from these projects, whose copyright holders keep
 their rights under each project's license:
 
 | Project | Copyright | License |
@@ -128,5 +128,5 @@ rule and its fixtures; `QUIRKS.md` lists Flog behavior matched on purpose;
 
 ## License
 
-MIT (see `LICENSE`). `flog_rs` ports code from Flog and other projects;
+MIT (see `LICENSE`). `flog-rs` ports code from Flog and other projects;
 their notices are in `THIRD_PARTY_NOTICES.md`.

@@ -1,6 +1,6 @@
 # Third-party notices
 
-`flog_rs` ports code from the projects below. Their copyright notices and
+`flog-rs` ports code from the projects below. Their copyright notices and
 licenses apply to the parts ported from them.
 
 ## Flog 4.10.0
