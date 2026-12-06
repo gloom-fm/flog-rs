@@ -8,7 +8,7 @@ items below are outside the parity contract.
 | `Flog#mass` | `{ file => node count of the ruby_parser tree }` | Always `{}`: FlogRs never builds that tree. RubyCritic does not read it. |
 | Message of the `block_pass_even_ickier!` exception | Includes the full sexp, e.g. `{:block_pass_even_ickier!=>s(:gvar, :$x)}` | Same exception class; the message names only the sexp type: `{:block_pass_even_ickier!=>s(:gvar, ...)}` |
 | `timeout` argument of `flog_ruby`/`flog_ruby!` | Parsing is wrapped in `Timeout.timeout(timeout)` | Accepted and ignored |
-| `option` | `Flog#initialize` adds `option[:parser] ||= NotRubyParser` | `option` is the options given, without `:parser` |
+| `option` | `Flog#initialize` adds `option[:parser] \|\|= NotRubyParser` | `option` is the options given, without `:parser` |
 | `multiplier=` | Changes the weight of every point scored afterwards | Accepted and ignored: flog-core applies Flog's own multipliers while scoring |
 | `score_method` with Integer tally values above 2**53 | Ruby squares and sums the Integers exactly | Sums and squares as 64-bit floats. Flog's own tallies are always Floats. |
 | `each_by_score` order of equal scores under Ruby 3.2 on a platform without glibc | The platform's `qsort_r` | A stable sort, which is glibc's order |
