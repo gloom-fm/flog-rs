@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
     FlogRs reproduces Flog #{FlogRs::FLOG_COMPAT}'s method labels, scores, totals and
     method locations exactly, without translating Prism's tree to ruby_parser's.
   TEXT
-  spec.authors = ["Eric"]
+  spec.authors = ["Eric Burns"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1"
 
