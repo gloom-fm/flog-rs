@@ -19,7 +19,6 @@ their rights under each project's license:
 | --- | --- | --- |
 | [Flog](https://github.com/seattlerb/flog) | Ryan Davis, seattle.rb | MIT |
 | [Prism](https://github.com/ruby/prism) (`Prism::Translation::RubyParser`) | Ruby developers | MIT |
-| [Ruby](https://github.com/ruby/ruby) (`sort_by`'s introsort) | Yukihiro Matsumoto | BSD-2-Clause |
 
 The full notices are in `THIRD_PARTY_NOTICES.md`.
 

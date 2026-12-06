@@ -1,8 +1,7 @@
 # Deliberate differences from Flog 4.10.0
 
 Scores, labels, totals and method locations have no known differences. The
-items below are outside the parity contract; each needs the owner's sign-off
-before release.
+items below are outside the parity contract.
 
 | Difference | Flog 4.10.0 | FlogRs | Status |
 | --- | --- | --- | --- |
