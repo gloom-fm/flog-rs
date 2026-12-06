@@ -27,7 +27,7 @@ The Ruby gem builds the extension with Cargo, so you will need Rust 1.85 or late
 As a Ruby gem:
 
 ```sh
-gem install flog_rs
+gem install flog-rs
 ```
 
 As a Rust library or the `flog-rs` binary:

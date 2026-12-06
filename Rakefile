@@ -4,7 +4,7 @@ require "bundler/gem_tasks"
 require "rake/testtask"
 require "rb_sys/extensiontask"
 
-GEMSPEC = Gem::Specification.load("flog_rs.gemspec")
+GEMSPEC = Gem::Specification.load("flog-rs.gemspec")
 
 RbSys::ExtensionTask.new("flog_rs", GEMSPEC) do |ext|
   ext.lib_dir = "lib/flog_rs"

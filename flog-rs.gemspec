@@ -3,7 +3,7 @@
 require_relative "lib/flog_rs/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "flog_rs"
+  spec.name = "flog-rs"
   spec.version = FlogRs::VERSION
   spec.summary = "Flog #{FlogRs::FLOG_COMPAT} complexity scores, computed in Rust from Prism's syntax tree"
   spec.description = <<~TEXT
