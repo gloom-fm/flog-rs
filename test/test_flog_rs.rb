@@ -96,7 +96,7 @@ class TestFlogRs < Minitest::Test
   end
 
   # Many methods with equal scores: each_by_score must leave ties in the
-  # order Ruby's sort_by does, which differs between Ruby 3.2 and 3.3+.
+  # order Ruby's sort_by does.
   def test_each_by_score_orders_ties_as_flog
     Dir.mktmpdir do |dir|
       path = File.join(dir, "ties.rb")

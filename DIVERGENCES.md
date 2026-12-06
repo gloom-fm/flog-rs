@@ -11,5 +11,4 @@ items below are outside the parity contract.
 | `option` | `Flog#initialize` adds `option[:parser] \|\|= NotRubyParser` | `option` is the options given, without `:parser` |
 | `multiplier=` | Changes the weight of every point scored afterwards | Accepted and ignored: flog-core applies Flog's own multipliers while scoring |
 | `score_method` with Integer tally values above 2**53 | Ruby squares and sums the Integers exactly | Sums and squares as 64-bit floats. Flog's own tallies are always Floats. |
-| `each_by_score` order of equal scores under Ruby 3.2 on a platform without glibc | The platform's `qsort_r` | A stable sort, which is glibc's order |
 | Backtrace of `FlogRs::SyntaxError` (printed in the warnings when `quiet` is off) | Frames inside ruby_parser and Prism's translator | The caller's frames |

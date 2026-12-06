@@ -242,19 +242,19 @@ impl Flog {
 
     /// The labels and scores `Flog#each_by_score(max)` yields: from the
     /// highest score down, with equal scores in the order Ruby's `sort_by`
-    /// leaves them under `ruby_version`, ending with the label whose score
-    /// brings the sum of yielded scores to `max` (when `max` is given).
+    /// leaves them, ending with the label whose score brings the sum of
+    /// yielded scores to `max` (when `max` is given).
     ///
     /// Panics before `calculate_total_scores`, where Flog raises
     /// `NoMethodError` on `nil`.
-    pub fn each_by_score(&self, max: Option<f64>, ruby_version: &str) -> Vec<(&str, f64)> {
+    pub fn each_by_score(&self, max: Option<f64>) -> Vec<(&str, f64)> {
         let totals = self.totals.as_ref().expect("each_by_score called before calculate_total_scores");
         let scores: Vec<(&str, f64)> = self.calls.keys().map(|label| (label.as_str(), totals[label])).collect();
         let keys: Vec<f64> = scores.iter().map(|(_, score)| -score).collect();
 
         let mut yielded = Vec::with_capacity(scores.len());
         let mut current = 0.0;
-        for index in ruby_sort::sort_by_numeric_keys(&keys, ruby_version) {
+        for index in ruby_sort::sort_by_numeric_keys(&keys) {
             yielded.push(scores[index]);
             current += scores[index].1;
             if max.is_some_and(|max| current >= max) {
@@ -285,7 +285,7 @@ mod tests {
     #[test]
     fn each_by_score_yields_from_the_highest_score_down() {
         let flog = flog();
-        let yielded = flog.each_by_score(None, "3.4.0");
+        let yielded = flog.each_by_score(None);
         assert_eq!(labels(&yielded), ["A#three", "A#two", "A#one"]);
         let totals = flog.totals().unwrap();
         assert!(yielded.iter().all(|(label, score)| totals[*label] == *score));
@@ -295,13 +295,13 @@ mod tests {
     fn each_by_score_stops_once_the_yielded_scores_reach_max() {
         let flog = flog();
         let three = flog.totals().unwrap()["A#three"];
-        assert_eq!(labels(&flog.each_by_score(Some(three), "3.4.0")), ["A#three"]);
-        assert_eq!(labels(&flog.each_by_score(Some(three + 0.1), "3.4.0")), ["A#three", "A#two"]);
+        assert_eq!(labels(&flog.each_by_score(Some(three))), ["A#three"]);
+        assert_eq!(labels(&flog.each_by_score(Some(three + 0.1))), ["A#three", "A#two"]);
     }
 
     #[test]
     #[should_panic(expected = "calculate_total_scores")]
     fn each_by_score_panics_before_totals() {
-        Flog::new().each_by_score(None, "3.4.0");
+        Flog::new().each_by_score(None);
     }
 }

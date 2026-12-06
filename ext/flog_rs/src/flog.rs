@@ -346,7 +346,7 @@ fn each_by_score_with(
         entries.push((label, tally));
         Ok(magnus::r_hash::ForEach::Continue)
     })?;
-    let order = sort_by_numeric_keys(&keys, &ruby_version(ruby)?);
+    let order = sort_by_numeric_keys(&keys);
 
     let sorted = ruby.ary_new_capa(order.len());
     for &index in &order {
