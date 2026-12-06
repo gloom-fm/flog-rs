@@ -1,26 +1,13 @@
 # flog-rs
 
-Flog 4.10.0's complexity scores, computed in Rust directly from Prism's syntax
-tree. For any Ruby file, `flog-rs` returns the same method labels, per-method
-tallies and scores (identical 64-bit floats), totals and method locations as
-Flog 4.10.0 running under the same Ruby version.
+> [!WARNING]
+> This is a vibe coded, pseudo port of the [Flog](https://github.com/seattlerb/flog) Ruby gem. Use at your own risk. When things go right, credit goes to the authors this code is based on. When things go wrong, blame goes to you for installing it.
 
 ## Credit
 
-The code in `flog-rs` was generated from the work of Ryan Davis:
-[Flog](https://github.com/seattlerb/flog) 4.10.0, the Ruby gem whose
-scoring rules, method labels and totals it reproduces. All credit for the
-design of those rules goes to him.
+The code in `flog-rs` was generated from Ryan Davis's work on [Flog](https://github.com/seattlerb/flog). All credit for the design of the rules this is based on goes to him.
 
-`flog-rs` ports code from these projects, whose copyright holders keep
-their rights under each project's license:
-
-| Project | Copyright | License |
-| --- | --- | --- |
-| [Flog](https://github.com/seattlerb/flog) | Ryan Davis, seattle.rb | MIT |
-| [Prism](https://github.com/ruby/prism) (`Prism::Translation::RubyParser`) | Ruby developers | MIT |
-
-The full notices are in `THIRD_PARTY_NOTICES.md`.
+See `THIRD_PARTY_NOTICES.md`, for all notices.
 
 ## Layout
 
@@ -35,8 +22,9 @@ test/               Ruby tests: FlogRs::Flog against ::Flog on every fixture
 
 ## Installing
 
-As a Ruby gem (builds the extension with Cargo, so it needs Rust 1.85 or
-later):
+The Ruby gem builds the extension with Cargo, so you will need Rust 1.85 or later.
+
+As a Ruby gem:
 
 ```sh
 gem install flog_rs
@@ -61,10 +49,13 @@ cargo test && cargo clippy --all-targets
 cargo build --release -p flog-cli
 ```
 
-If bindgen reports `'stdarg.h' file not found`, libclang cannot find its own
-headers; point it at them, for example
-`BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/clang/22/include"`. Ruby 3.2's headers
-also need `-include stdbool.h` there with clang 22.
+If `bindgen` reports `'stdarg.h' file not found`, `libclang` cannot find its own headers. You'll need to point it at them, for example (use the path of your installed clang):
+
+```bash
+export BINDGEN_EXTRA_CLANG_ARGS="-I/usr/lib/clang/22/include"
+```
+
+Ruby 3.2's headers also need `-include stdbool.h` there with clang 22.
 
 ## Ruby API
 
@@ -85,28 +76,12 @@ FlogRs.flog_many(paths, options)  # { path => FlogRs::Flog }, scored in parallel
 FlogRs::FLOG_COMPAT               # "4.10.0"
 ```
 
-flog-core scores each file and returns every individual addition. The
-extension (`ext/flog_rs/src/flog.rs`) replays them onto running sums and
-computes totals with the same floating-point operations in the same order,
-so merged files and scores match Flog bit for bit. The results live in the
-instance variables Flog uses, as Hashes with Flog's defaults, so Integer 0
-results and `calls` creating a tally for a new label also match.
-
-`each_by_score` orders equal scores as Ruby's `sort_by` does, which depends
-on the Ruby version (`crates/flog-core/src/ruby_sort.rs`): Ruby 3.3 and
-later use their own introsort for Float keys; Ruby 3.2 uses glibc's
-`qsort_r`.
-
 ## CLI
 
 ```sh
 flog-rs [--all] [--methods] [--continue] [--threshold=N] [--ruby-version=V] PATHS...
 flog-rs --per-file [--methods=both|true|false] [--ruby-version=V] PATHS...
 ```
-
-`--ruby-version` matters: `Prism.parse` uses the running Ruby's syntax, so
-Flog's numbers differ between Ruby versions (under 3.3, `it` in a block is a
-scored method call). The gem passes `RUBY_VERSION` automatically.
 
 ## Parity harness
 
@@ -116,17 +91,12 @@ cd parity && bundle install
 ./run.sh path/to/code ...      # any files or directories
 ```
 
-`run.sh` scores the files with real Flog (`oracle.rb`, pinned to flog 4.10.0
-and prism 2.1.0) and with `flog-rs --per-file`, then `compare.rb` diffs every
-label, tally (as float text, so exact bits), score, location and total, with
-`methods` on and off. Differences are grouped by the first tally name that
-differs.
+`run.sh` scores the files with both the original Flog gem (`oracle.rb`) and `flog-rs --per-file`, then `compare.rb` diffs the results.
 
-`ruby generate_fixtures.rb` rewrites `parity/fixtures/`. `RULES.md` lists every
-rule and its fixtures; `QUIRKS.md` lists Flog behavior matched on purpose;
-`../DIVERGENCES.md` lists the deliberate differences outside the contract.
-
+On parity:
+- `parity/RULES.md` lists every rule and fixture
+- `parity/QUIRKS.md` lists behavior from Flog we're intentionally matching
+- `DIVERGENCES.md` lists intentional differences
 ## License
 
-MIT (see `LICENSE`). `flog-rs` ports code from Flog and other projects;
-their notices are in `THIRD_PARTY_NOTICES.md`.
+MIT (see `LICENSE`). `flog-rs` ports code from Flog and other projects. Their notices are in `THIRD_PARTY_NOTICES.md`.
