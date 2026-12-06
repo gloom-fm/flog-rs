@@ -25,6 +25,8 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
   spec.extensions = ["ext/flog_rs/extconf.rb"]
 
+  spec.metadata["source_code_uri"] = "https://github.com/gloom-fm/flog-rs"
+  spec.metadata["bug_tracker_uri"] = "https://github.com/gloom-fm/flog-rs/issues"
   spec.metadata["rubygems_mfa_required"] = "true"
 
   spec.add_dependency "rb_sys", "~> 0.9.130"
