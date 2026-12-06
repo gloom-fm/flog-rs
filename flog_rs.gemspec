@@ -19,6 +19,7 @@ Gem::Specification.new do |spec|
     "lib/**/*.rb",
     "ext/flog_rs/**/*.{rb,rs,toml}",
     "crates/flog-core/**/*.{rs,toml}",
+    "crates/flog-cli/**/*.{rs,toml}",
     "Cargo.toml", "Cargo.lock",
     "README.md", "DIVERGENCES.md", "LICENSE", "THIRD_PARTY_NOTICES.md"
   ]
